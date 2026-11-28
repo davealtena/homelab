@@ -161,7 +161,7 @@ spec:
           webui:
             image:
               repository: ghcr.io/nesquena/hermes-webui
-              tag: 0.52.760@sha256:1a3d30bce168cf09b5fb91b8cf3d3fd0688a0deb31eff656304ec38bce2c57eb
+              tag: 0.52.763@sha256:37fae984f80f5c6aa04349c1a16df0cf14930dca9781763a6e13c598cf40b5b6
             env:
               HERMES_API_URL: http://127.0.0.1:8642
               HERMES_HOME: /home/hermeswebui/.hermes
