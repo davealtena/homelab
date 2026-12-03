@@ -7,7 +7,7 @@
 [tools]
 yq = "4.54.3"
 "ubi:home-operations/flate" = "0.8.1"
-opentofu = "1.13.10"
+opentofu = "1.13.11"
 
 [env]
 KUBERNETES_DIR = '{{config_root}}/kubernetes'
