@@ -6,7 +6,7 @@ metadata:
 spec:
   # Garmin's official Personal API (read-only, revocable key) instead of a
   # password login through the unofficial garminconnect library.
-  image: ghcr.io/mason-levyy/garmin-personal-mcp:0.3.0
+  image: ghcr.io/mason-levyy/garmin-personal-mcp:0.4.0
   transport: stdio
   proxyMode: streamable-http
   proxyPort: 8080
