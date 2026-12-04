@@ -6,7 +6,7 @@ metadata:
   name: litellm
 spec:
   # renovate: datasource=docker depName=ghcr.io/berriai/litellm
-  image: ghcr.io/berriai/litellm:1.112.1
+  image: ghcr.io/berriai/litellm:1.112.2
   replicas: 1
   # admin API access: lets the operator manage LiteLLMTeam / LiteLLMVirtualKey
   apiAccess:
