@@ -33,7 +33,7 @@ jobs:
           fetch-depth: 0
 
       - name: AI PR Review
-        uses: https://github.com/misospace/pr-reviewer-action@c6d9bf6a6e2a3946c57cb726fdf0ed4d2889df6e # v3.11.1
+        uses: https://github.com/misospace/pr-reviewer-action@7a1a4d8e61f3c18687696919d55b6369794a6f1f # v3.11.2
         with:
           platform: forgejo
           forgejo-api-url: http://forgejo-http.selfhosted.svc.cluster.local:3000/
