@@ -5,7 +5,7 @@
 # under kubernetes/apps is listed explicitly (cross-namespace refs are allowed:
 # notification-controller runs without --no-cross-namespace-refs).
 # New namespace -> add it here (the add-app skill mentions this).
-apiVersion: notification.toolkit.fluxcd.io/v1beta3
+apiVersion: notification.toolkit.fluxcd.io/v1
 kind: Alert
 metadata:
   name: alertmanager
