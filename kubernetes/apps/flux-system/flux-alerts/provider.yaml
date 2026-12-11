@@ -3,7 +3,7 @@
 # Flux events are pushed into Alertmanager so they ride the existing
 # Alertmanager -> Pushover route: one notification pipeline, one set of
 # silences, same inhibition rules.
-apiVersion: notification.toolkit.fluxcd.io/v1beta3
+apiVersion: notification.toolkit.fluxcd.io/v1
 kind: Provider
 metadata:
   name: alertmanager
