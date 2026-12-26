@@ -105,7 +105,6 @@ for profile in "$data"/profiles/*; do
 LITELLM_API_KEY=$LITELLM_API_KEY
 API_SERVER_KEY=$API_SERVER_KEY
 SEARXNG_URL=$SEARXNG_URL
-HERMES_WEBUI_GATEWAY_BASE_URL=http://127.0.0.1:8642/p/${profile##*/}
 EOT
 done
 

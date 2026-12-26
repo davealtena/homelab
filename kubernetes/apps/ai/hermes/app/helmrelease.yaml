@@ -94,6 +94,11 @@ spec:
             env:
               BASH_ENV: /opt/data/.hermes-terminal-env.sh
               S6_YES_I_WANT_A_WORLD_WRITABLE_RUN_BECAUSE_KUBERNETES: "1"
+              HERMES_DASHBOARD: "true"
+              HERMES_DASHBOARD_BASIC_AUTH_USERNAME: dave
+              HERMES_DASHBOARD_HOST: 0.0.0.0
+              HERMES_DASHBOARD_PORT: &port 9119
+              HERMES_DASHBOARD_PUBLIC_URL: https://hermes.${CLUSTER_DOMAIN}
               HERMES_DISABLE_LAZY_INSTALLS: "true"
               HERMES_HOME: /opt/data
               HERMES_WRITE_SAFE_ROOT: /opt/data
@@ -158,82 +163,6 @@ spec:
               capabilities:
                 drop:
                   - ALL
-          webui:
-            image:
-              repository: ghcr.io/nesquena/hermes-webui
-              tag: 0.52.803@sha256:d1962f370fe4c917b0b05a88efaf60cc1ca908526ffd892d121a390dfe27c760
-            env:
-              HERMES_API_URL: http://127.0.0.1:8642
-              HERMES_HOME: /home/hermeswebui/.hermes
-              HERMES_WEBUI_CHAT_BACKEND: gateway
-              HERMES_WEBUI_DEFAULT_WORKSPACE: /home/hermeswebui/.hermes/workspace
-              HERMES_WEBUI_GATEWAY_API_KEY:
-                valueFrom:
-                  secretKeyRef:
-                    name: hermes
-                    key: API_SERVER_KEY
-              HERMES_WEBUI_GATEWAY_BASE_URL: http://127.0.0.1:8642
-              HERMES_WEBUI_GATEWAY_USE_RUNS_API: "true"
-              HERMES_WEBUI_HOST: 0.0.0.0
-              HERMES_WEBUI_PASSWORD:
-                valueFrom:
-                  secretKeyRef:
-                    name: hermes
-                    key: HERMES_WEBUI_PASSWORD
-              HERMES_WEBUI_PORT: &port 8787
-              HERMES_WEBUI_STATE_DIR: /home/hermeswebui/.hermes/webui
-              HOME: /home/hermeswebui
-              LITELLM_API_KEY:
-                valueFrom:
-                  secretKeyRef:
-                    name: hermes-litellm
-                    key: key
-              UV_CACHE_DIR: /uv_cache
-              WANTED_GID: "10000"
-              WANTED_UID: "10000"
-            # The init script runs as PID 1 without forwarding SIGTERM; signal server.py directly.
-            lifecycle:
-              preStop:
-                exec:
-                  command:
-                    - /bin/sh
-                    - -c
-                    - kill -TERM $(cat /proc/1/task/1/children)
-            probes:
-              liveness:
-                enabled: true
-                custom: true
-                spec:
-                  httpGet:
-                    path: /health
-                    port: *port
-              readiness:
-                enabled: true
-                custom: true
-                spec:
-                  httpGet:
-                    path: /health
-                    port: *port
-              startup:
-                enabled: true
-                custom: true
-                spec:
-                  failureThreshold: 90
-                  httpGet:
-                    path: /health
-                    port: *port
-                  periodSeconds: 10
-            resources:
-              requests:
-                cpu: 100m
-              limits:
-                memory: 4Gi
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
-              capabilities:
-                drop:
-                  - ALL
     persistence:
       data:
         existingClaim: hermes
@@ -245,23 +174,6 @@ spec:
               - path: /opt/data
             profile-seed:
               - path: /opt/data
-            webui:
-              - path: /home/hermeswebui/.hermes
-      agent-source:
-        type: image
-        image: *image
-        advancedMounts:
-          hermes:
-            webui:
-              - path: /home/hermeswebui/.hermes/hermes-agent
-                subPath: opt/hermes
-                readOnly: true
-      app:
-        type: emptyDir
-        advancedMounts:
-          hermes:
-            webui:
-              - path: /app
       profile-seed:
         type: configMap
         name: hermes-profile-seed
@@ -291,12 +203,6 @@ spec:
         type: emptyDir
         globalMounts:
           - path: /tmp
-      uv-cache:
-        type: emptyDir
-        advancedMounts:
-          hermes:
-            webui:
-              - path: /uv_cache
     route:
       app:
         hostnames:
