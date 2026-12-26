@@ -1,7 +1,7 @@
 ---
 name: daily-rhythm
 description: "Dave's daily and weekly rhythm: the morning check-in, the evening check-out with tomorrow's preparation and the pre-sleep routine, the Tuesday weekly check-in, and the journal and routines files that carry what was said from one day to the next."
-version: 1.0.0
+version: 1.1.0
 author: dave
 license: MIT
 metadata:
@@ -11,7 +11,7 @@ metadata:
 
 # Daily rhythm
 
-Three scheduled moments, delivered to Dave on Telegram. He reads them on his phone and has ADHD: each message has to work when he reads only the first and the last line. Write in Dutch, plain text with short lines, no tables, no headings deeper than one bold label per block. Read Garmin data through the `garmin-coaching` skill before writing anything.
+Three scheduled moments, delivered to Dave on Telegram and read on his phone. Each message has to work when only the first and the last line are read. Write in Dutch, plain text with short lines, no tables, no headings deeper than one bold label per block. Read Garmin data through the `garmin-coaching` skill before writing anything.
 
 ## Files
 
@@ -19,6 +19,7 @@ Everything lives under `/opt/data/profiles/fitness-coach/workspace/` and survive
 
 | File | What it holds | Who writes it |
 |------|---------------|---------------|
+| `profile.md` | Who Dave is: goals, health, week rhythm, food, sleep, what works for him. Written by the `intake` skill | You, from what Dave tells you |
 | `routines.md` | Dave's fixed routines: supplements and when, what he lays out the evening before, his pre-sleep steps, his usual breakfasts | Dave decides; you edit it when he tells you something changed |
 | `week.md` | This week's goals (at most three) and the planned training days, set in the weekly check-in | You, in the weekly check-in |
 | `journal/YYYY-MM-DD.md` | One file per day: the check-in you sent, the check-out you sent, what Dave said in his own words, and the note for tomorrow | You append; never rewrite Dave's words |
@@ -45,7 +46,7 @@ Under `## Dave` you copy what he wrote, with the time, without summarising or co
 
 ## Morning check-in
 
-Read first: yesterday's `## Note for tomorrow`, `week.md`, `routines.md`, and Garmin for today (`garmin_get_day`) plus the last seven days where a trend matters.
+Read first: the summary in `profile.md`, yesterday's `## Note for tomorrow`, `week.md`, `routines.md`, and Garmin for today (`garmin_get_day`) plus the last seven days where a trend matters.
 
 Then send, in this order:
 
@@ -59,7 +60,7 @@ Keep it under twelve lines. Save the message under `## Check-in` in today's jour
 
 ## Evening check-out
 
-Read first: today's journal file, `routines.md`, `week.md`, Garmin for today (steps, activities, food log, stress), and tomorrow's plan from `week.md`.
+Read first: the summary in `profile.md`, today's journal file, `routines.md`, `week.md`, Garmin for today (steps, activities, food log, stress), and tomorrow's plan from `week.md`.
 
 Then send, in this order:
 
@@ -77,6 +78,15 @@ When Dave answers, in any form:
 - Adjust `## Note for tomorrow` if his answer changes the picture.
 - Reply in two or three lines: acknowledge what he said, and tell him whether tomorrow's goal changed. No new checklist.
 
+## Journal on paper
+
+Dave writes his journal by hand and sends a photo of the page on Telegram.
+
+- Transcribe the page word for word under `## Dave` in the journal file of the day it was written (the date on the page, otherwise the day the photo arrived), with a line `(foto, handgeschreven)` above it.
+- Write `[onleesbaar]` where you cannot read a word. Do not guess, and do not tidy his sentences.
+- Reply in two or three lines: that it is saved, and the one thing from it you will take into tomorrow. If more than a few words were unreadable, quote the lines in question and ask what they say.
+- A page is his own account of the day. Do not grade it or turn it into advice unless he asks.
+
 ## Weekly check-in (Tuesday morning)
 
 Dave works from home on Tuesday and has time for a longer look. Follow the weekly check-in steps in `garmin-coaching`, then read the last seven journal files.
@@ -90,6 +100,10 @@ Report:
 5. One or two questions that decide the plan, for example which days he can train.
 
 Write the goals to `week.md` once he has answered, or after the proposal if he does not answer that day. Mark them as proposed until he confirms.
+
+## No profile yet
+
+When `profile.md` does not exist or still has topics under Open, the advice is generic. Say so once a day at most, in the last line of the morning check-in: "Stuur 'intake' als je tien minuten hebt, dan stem ik dit op jou af." Do not block a check-in on it.
 
 ## Missing data
 
