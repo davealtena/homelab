@@ -108,5 +108,19 @@ SEARXNG_URL=$SEARXNG_URL
 EOT
 done
 
+# Telegram is the push + chat channel of the fitness-coach profile only. Under
+# gateway.multiplex_profiles each profile's adapter reads its own .env, so the bot
+# lands on that profile and nowhere else. ALLOWED_USERS keeps the bot private;
+# HOME_CHANNEL is where cron jobs with `deliver: telegram` post.
+fitness=$data/profiles/fitness-coach
+if [[ -d $fitness && -n ${FITNESS_TELEGRAM_BOT_TOKEN:-} && -n ${FITNESS_TELEGRAM_USER_ID:-} ]]; then
+  update_env "$fitness/.env" '/^TELEGRAM_BOT_TOKEN=/d; /^TELEGRAM_ALLOWED_USERS=/d; /^TELEGRAM_HOME_CHANNEL=/d' <<EOT
+TELEGRAM_BOT_TOKEN=$FITNESS_TELEGRAM_BOT_TOKEN
+TELEGRAM_ALLOWED_USERS=$FITNESS_TELEGRAM_USER_ID
+TELEGRAM_HOME_CHANNEL=$FITNESS_TELEGRAM_USER_ID
+EOT
+  echo "telegram configured for fitness-coach"
+fi
+
 mkdir -p "$data/.local/bin"
 ln -sfn /opt/mise/mise "$data/.local/bin/mise"
