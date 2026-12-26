@@ -36,7 +36,7 @@ git checkout -b fix/<short-topic>      # or feat/, chore/, docs/
 kubectl kustomize kubernetes/apps/<ns>/<app>/app >/dev/null   # when kubectl is available via mise
 ```
 
-If `flate` is installed (`mise use ubi:home-operations/flate`), `flate diff all --path ./kubernetes --base origin/main` shows the rendered diff the CI check will post.
+If `flate` is installed (`mise use github:home-operations/flate`), `flate diff all --path ./kubernetes --base origin/main` shows the rendered diff the CI check will post.
 
 ## 4. Commit and push
 

@@ -88,9 +88,14 @@ done
 # Tools the agent needs for its own PRs, pinned to the repo's .mise.toml (flate = the CI diff check).
 export MISE_CACHE_DIR=$data/.cache/mise MISE_CONFIG_DIR=$data/.config/mise \
   MISE_DATA_DIR=$data/.local/share/mise MISE_STATE_DIR=$data/.local/state/mise MISE_YES=1
-flate_version=$(sed -n 's/^"ubi:home-operations\/flate" = "\(.*\)"$/\1/p' "$repo/.mise.toml")
+flate_version=$(sed -n 's/^"github:home-operations\/flate" = "\(.*\)"$/\1/p' "$repo/.mise.toml")
+# mise dropped the ubi backend; a leftover ubi entry makes every `mise activate` print a
+# warning into the agent's terminal output, which breaks write_file's sha256 check.
+if [[ -f $MISE_CONFIG_DIR/config.toml ]]; then
+  sed -i '/^"ubi:/d' "$MISE_CONFIG_DIR/config.toml"
+fi
 if [[ -n $flate_version ]]; then
-  /opt/mise/mise use --global "ubi:home-operations/flate@$flate_version" >/dev/null && echo "flate $flate_version via mise"
+  /opt/mise/mise use --global "github:home-operations/flate@$flate_version" >/dev/null && echo "flate $flate_version via mise"
 fi
 rm -rf "$repo"
 
