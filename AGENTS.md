@@ -17,7 +17,7 @@ kubernetes/
 │                             #   substituteFrom cluster-settings)
 .forgejo/workflows/           # CI on Forgejo Actions (flux-diff, labeler, tofu-validate, pr-review)
 nixos/                        # NixOS flake for the phobos host (k3s, Cilium, networking)
-infrastructure/hetzner/       # OpenTofu: edge VPS + Object Storage (ADR-0002/0003); secrets via `op run`
+infrastructure/hetzner/       # OpenTofu: Hetzner Object Storage (ADR-0002); secrets via `op run`. The edge VPS lives in dave/deimos
 .mise.toml                    # mise: pinned tools (yq, flate) + ops tasks (bootstrap, flux, kubernetes, tofu)
 ```
 
@@ -51,7 +51,7 @@ Each app: `kubernetes/apps/<ns>/<app>/ks.yaml` + `.../app/{ocirepository,helmrel
 - Reconcile: `flux reconcile source git flux-system` then `flux reconcile kustomization <name> -n <ns>` or `flux reconcile hr <name> -n <ns>`. Flux Kustomizations live in their app namespace (bjw-s layout); only `phobos-apps` is in `flux-system`.
 - Status: `flux get kustomizations -A`, `flux get hr -A`.
 - mise tasks (`mise tasks` lists them): `mise run bootstrap:*` (nixos/cilium/onepassword/flux), `flux:*` (reconcile, diff, build/apply/delete-ks), `kubernetes:*`, `tofu:*`. Bootstrap reads chart versions from the OCIRepository manifests, so it never drifts from Flux.
-- Hetzner infra: `mise run tofu:plan` / `tofu:apply` (1Password `op run` supplies creds); `tofu:fmt` validates without creds.
+- Hetzner Object Storage: `mise run tofu:plan` / `tofu:apply` (1Password `op run` supplies creds); `tofu:fmt` validates without creds.
 - Local render/diff: `mise run flux:diff` (same `flate` check as CI) or `mise run flux:build-ks <ks-name>`.
 - Host changes: edit `nixos/`, open a PR (the `NixOS Eval` check evaluates the system); after merge **comin** on phobos polls Forgejo and switches within ~2 min (`journalctl -u comin`, metrics :4243). `mise run bootstrap:nixos` is the manual fallback (first install, or when comin itself is broken). Kubernetes minor = `k3sMinor` in `nixos/modules/k3s.nix` (Renovate PR, one minor at a time); nixpkgs patch level = weekly flake.lock PR.
 - Prefer GitOps over live `kubectl` changes; if a live change is needed for triage, reconcile it back into Git.

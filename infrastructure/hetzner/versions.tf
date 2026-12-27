@@ -2,10 +2,6 @@ terraform {
   required_version = ">= 1.10"
 
   required_providers {
-    hcloud = {
-      source  = "hetznercloud/hcloud"
-      version = "1.70.0"
-    }
     # Hetzner has no API for Object Storage buckets; Hetzner's own docs use the
     # minio provider against the S3 endpoint for this.
     minio = {
@@ -29,10 +25,6 @@ terraform {
   #   use_path_style              = true
   #   # AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY come from `op run` (see README)
   # }
-}
-
-provider "hcloud" {
-  # HCLOUD_TOKEN from the environment (op run).
 }
 
 provider "minio" {

@@ -6,50 +6,6 @@ variable "prefix" {
   default     = "altena-homelab"
 }
 
-# --- Edge VPS (ADR-0003) ------------------------------------------------------
-
-variable "edge_name" {
-  description = "Hostname of the edge VPS. Phobos' little brother."
-  type        = string
-  default     = "deimos"
-}
-
-variable "edge_server_type" {
-  description = "Hetzner server type. Smallest shared-vCPU x86 is plenty for a packet forwarder. Verify current names with `hcloud server-type list`."
-  type        = string
-  default     = "cx23"
-}
-
-variable "edge_location" {
-  description = "Hetzner Cloud location. nbg1 (Nürnberg) / fsn1 (Falkenstein) are closest to NL."
-  type        = string
-  default     = "nbg1"
-}
-
-variable "edge_image" {
-  description = "Initial OS image. NixOS is installed on top with nixos-anywhere (see README); any Debian/Ubuntu works as the kexec host."
-  type        = string
-  default     = "debian-12"
-}
-
-variable "ssh_public_key" {
-  description = "Public key allowed to SSH into the edge VPS (the 1Password personal key). Public by design."
-  type        = string
-  default     = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMC+1IujIec7B5MhzzTt7OueHIRJyVgjSkbFpJcaR5bZ dave@macbook-1password"
-}
-
-variable "wireguard_port" {
-  description = "UDP port the cluster-side WireGuard peer connects to on the VPS."
-  type        = number
-  default     = 51820
-}
-
-variable "admin_ssh_cidrs" {
-  description = "CIDRs allowed to reach sshd on the VPS. Empty = anywhere (sshd is key-only; tighten once the home IP / Tailscale range is known)."
-  type        = list(string)
-  default     = ["0.0.0.0/0", "::/0"]
-}
-
 # --- Object Storage (ADR-0002) ------------------------------------------------
 
 variable "object_storage_location" {

@@ -104,3 +104,15 @@ route has been exercised end-to-end, after which this becomes *accepted*.
 Switching to Cloudflare Tunnel later is a contained change (replace the VPS
 and PROXY policy; Gateway and routes stay), so the cluster side of this
 decision is the durable part.
+
+## Amendment 2026-12-06: deimos moves to its own repo
+
+deimos now also hosts third-party WordPress sites, and is meant to keep
+serving them when the home network is down. Its source of truth must not
+live only in the cluster's Forgejo, so the VPS (OpenTofu `edge.tf`, host
+config, monitoring) moved to the private repo `dave/deimos`. This repo keeps
+the cluster side: `envoy-external`, the PROXY protocol policy, the
+WireGuard peer on phobos, and the Object Storage for kopiur
+(`infrastructure/hetzner`). The decision above is otherwise unchanged;
+the VPS OS is no longer prescribed to be NixOS. Estimated cost is now about
+€6/month excl. VAT (Hetzner raised prices in 2026).

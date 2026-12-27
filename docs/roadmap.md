@@ -33,9 +33,8 @@ unless noted. Tick them off as they merge.
    `CiliumNetworkPolicy` limiting the proxied listener to the WireGuard peer,
    Let's Encrypt DNS-01 cert, `external-dns` (Cloudflare) publishing only
    external hostnames. Testable from the LAN before the VPS exists.
-3. **`nixos/hosts/deimos`**: WireGuard, forwarder with PROXY protocol v2,
-   nftables, hardened sshd, sops-nix for the WG key. `nix build` locally;
-   `nixos-anywhere` once the VPS has an IP.
+3. **deimos host**: moved to its own repo (`dave/deimos`, see ADR-0003
+   amendment). Only the cluster-side peer remains here.
 4. **Flux layout → bjw-s**: `namespace:` in each namespace kustomization so
    Flux `Kustomization` objects live in their app namespace, plus a
    `components/namespace` for the Namespace object. Enables per-namespace
@@ -54,8 +53,8 @@ unless noted. Tick them off as they merge.
 
 8. Account, project, 2FA, API token, two S3 key pairs → 1Password
    (`infrastructure/hetzner/README.md`). `mise run tofu:apply`.
-9. `nixos-anywhere` deimos; WireGuard up; Cloudflare DNS → VPS IP; first
-   external route end-to-end → ADR-0003 status *accepted*.
+9. deimos up (own repo); WireGuard up; DNS → VPS IP; first external route
+   end-to-end → ADR-0003 status *accepted*.
 10. kopiur `RepositoryReplication` → Hetzner Object Storage (the off-site
     copy). Then move tofu state into the `tofu-state` bucket.
 
