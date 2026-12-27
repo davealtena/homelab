@@ -18,11 +18,33 @@ spec:
       strategy: rollback
       retries: 3
   values:
+    networkpolicies:
+      searxng:
+        type: cilium
+        egress:
+          - toEndpoints:
+              - matchLabels:
+                  k8s:app: searxng-dragonfly
+            toPorts:
+              - ports:
+                  - port: "6379"
+                    protocol: TCP
+        ingress:
+          - fromEndpoints:
+              - matchLabels:
+                  k8s:io.kubernetes.pod.namespace: network
+                  gateway.networking.k8s.io/gateway-name: envoy-internal
+            toPorts:
+              - ports:
+                  - port: "8080"
+                    protocol: TCP
     controllers:
       searxng:
         annotations:
           reloader.stakater.com/auto: "true"
         pod:
+          labels:
+            egress.policy.home.arpa/internet: "true"
           securityContext:
             fsGroup: 977
             fsGroupChangePolicy: OnRootMismatch
