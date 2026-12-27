@@ -21,7 +21,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup flate
-        uses: https://github.com/home-operations/flate/action@618e44b5785f81a16f64217f0323f0934d638580 # v0.8.2
+        uses: https://github.com/home-operations/flate/action@90cd40f400e6c81eda8aaac2be9766e9181790fc # v0.8.3
         with:
           cache: "true"
 
