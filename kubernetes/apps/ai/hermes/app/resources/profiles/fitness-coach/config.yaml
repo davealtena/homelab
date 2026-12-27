@@ -54,6 +54,13 @@ approvals:
 toolsets:
   - hermes-cli
 
+tools:
+  # This profile only has the 26 Garmin tools: keep them in the tool list instead of behind
+  # the tool_search/tool_describe/tool_call bridge, which cost a scheduled review 4-9 extra
+  # model calls for discovery and refuses parallel calls.
+  tool_search:
+    enabled: "off"
+
 agent:
   max_turns: 60
   gateway_timeout: 1800

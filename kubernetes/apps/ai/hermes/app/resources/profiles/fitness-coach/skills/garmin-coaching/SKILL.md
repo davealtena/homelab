@@ -11,7 +11,7 @@ metadata:
 
 # Coaching with Garmin data via garmin-mcp
 
-All tools are prefixed `garmin-mcp_`. Dates are `YYYY-MM-DD`; range tools default to the 7 days ending today and split longer ranges themselves. The API is read-only.
+The tools are in your tool list under names ending in the ones below (for example `mcp__toolhive__garmin_mcp_garmin_get_day`); call them directly and in parallel, without looking them up first. Dates are `YYYY-MM-DD`; range tools default to the 7 days ending today and split longer ranges themselves. The API is read-only.
 
 | Question | Tool |
 |----------|------|
@@ -32,7 +32,18 @@ All tools are prefixed `garmin-mcp_`. Dates are `YYYY-MM-DD`; range tools defaul
 - `{"no_data": ...}` means Garmin has nothing for that date (today's HRV before sleeping, a metric the watch does not record). Report it as missing; do not estimate.
 - Weight: compare 7-day averages, never two single weigh-ins. A plateau is 3+ weeks without a change in the average.
 - Leave `include_samples`/`chunks` off unless the question is about the course of one day; they make responses very large.
+- `garmin_get_sleep_summaries`, `garmin_search_activities` and `garmin_get_body_battery` return several thousand tokens per week. Ask them only for the days the question is about; `garmin_get_day` already has last night's sleep and today's Body Battery and activities.
+- This skill is already loaded when you read this; do not open it again with `skill_view`.
 - Do not call `garmin_download_activity`; the file lands in the MCP pod, not with Dave.
+
+## Daily review
+
+One round of parallel calls, then the answer; no second round unless a number is missing that the advice depends on.
+
+1. `garmin_get_day` for today: sleep, HRV, Body Battery, stress, steps and activities.
+2. `garmin_get_weight` for the last 28 days: latest weigh-in and the trend.
+3. `garmin_get_hrv_summaries` for the last 7 days: today against the baseline.
+4. `garmin_get_food_log` for today, only when the review is about food.
 
 ## Weekly check-in
 
