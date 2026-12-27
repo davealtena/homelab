@@ -4,7 +4,7 @@ kind: MCPServer
 metadata:
   name: hass-mcp
 spec:
-  image: docker.io/voska/hass-mcp:0.8.2
+  image: docker.io/voska/hass-mcp:0.9.0
   transport: stdio
   proxyMode: streamable-http
   proxyPort: 8080
