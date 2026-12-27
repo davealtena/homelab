@@ -12,8 +12,8 @@ providers:
 model:
   api_key: ${LITELLM_API_KEY}
   base_url: http://litellm.ai.svc.cluster.local:4000/v1
-  # cheap OpenAI tier; /model gpt-6.1-sol for hard tasks, qwen3.6-35b stays local/free
-  default: gpt-6-luna
+  # multi-step Git and PR work needs the stronger tier; /model gpt-6-luna for cheap questions
+  default: gpt-6.1-sol
   provider: litellm
 
 web:
@@ -81,8 +81,7 @@ agent:
   gateway_timeout: 1800
   restart_drain_timeout: 60
   api_max_retries: 2
-  # gpt-6-luna refuses function tools together with reasoning_effort on /v1/chat/completions
-  reasoning_effort: none
+  reasoning_effort: medium
   disabled_toolsets:
     - a2a
     - browser

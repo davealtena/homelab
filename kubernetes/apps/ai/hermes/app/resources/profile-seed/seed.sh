@@ -43,6 +43,9 @@ for directory in /opt/data/.local/bin /opt/hermes/.venv/bin /opt/hermes/bin; do
   esac
 done
 export PATH
+# Repo clones live under the profile workspaces: trust their .mise.toml and keep mise
+# warnings off stderr, or every terminal command in a clone starts with `mise WARN ...`.
+export MISE_TRUSTED_CONFIG_PATHS=/opt/data/profiles MISE_QUIET=1
 if [[ ${_HERMES_MISE_ACTIVATED:-} != 1 ]]; then
   _HERMES_MISE_ACTIVATED=1
   eval "$(mise activate bash)"
