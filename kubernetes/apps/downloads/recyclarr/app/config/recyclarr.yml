@@ -1,5 +1,5 @@
 ---
-# yaml-language-server: $schema=https://schemas.recyclarr.dev/v8/config-schema.json
+# yaml-language-server: $schema=https://schemas.recyclarr.dev/v9/config-schema.json
 # Based on recyclarr/config-templates sonarr/templates/web-1080p.yml and
 # radarr/templates/hd-bluray-web.yml. Deviation: x265 (HD) is allowed at 1080p
 # (public indexers mostly carry x265); only x265 without HDR/DV at 2160p is blocked.
@@ -26,6 +26,7 @@ sonarr:
           enabled: true
     custom_format_groups:
       add:
+        # Keep (v9 warns it is empty): dropping it re-adds x265 (HD) at -10000 via the profile defaults
         - trash_id: 158188097a58d7687dee647e04af0da3 # [Optional] Golden Rule HD
           exclude:
             - 47435ece6b99a0b477caf360e79ba0bb # x265 (HD)
