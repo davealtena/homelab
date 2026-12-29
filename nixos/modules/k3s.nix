@@ -39,6 +39,15 @@ in
   # subdirectories here.
   systemd.tmpfiles.rules = [
     "d /var/mnt/local-hostpath 0755 root root -"
+    "L+ /var/lib/rancher/k3s/agent/etc/containerd/config-v3.toml.tmpl - - - - ${pkgs.writeText "config-v3.toml.tmpl" ''
+      {{ template "base" . }}
+
+      [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runsc]
+        runtime_type = "io.containerd.runsc.v1"
+      [plugins.'io.containerd.cri.v1.runtime'.containerd.runtimes.runsc.options]
+        TypeUrl = "io.containerd.runsc.v1.options"
+        ConfigPath = "/etc/containerd/runsc.toml"
+    ''}"
   ];
 
   # NFS client support (mount.nfs + kernel modules) so csi-driver-nfs can mount
@@ -85,7 +94,16 @@ in
   # config (+ creates the `nvidia` RuntimeClass). Avoids hand-crafting a
   # containerd config.toml.tmpl. GPU pods then use runtimeClassName: nvidia.
   # `.tools` holds nvidia-container-runtime (the main output only ships nvidia-ctk).
-  systemd.services.k3s.path = [ pkgs.nvidia-container-toolkit pkgs.nvidia-container-toolkit.tools ];
+  systemd.services.k3s.path = [ pkgs.nvidia-container-toolkit pkgs.nvidia-container-toolkit.tools pkgs.gvisor ];
+
+  # gVisor for untrusted workloads (Kritika runner pods, RuntimeClass `gvisor` in
+  # apps/kube-system/gvisor). k3s does not auto-detect runsc, so extend its base
+  # containerd template (tmpfiles rule above); the kubelet uses the systemd cgroup
+  # driver, and so must runsc.
+  environment.etc."containerd/runsc.toml".text = ''
+    [runsc_config]
+      systemd-cgroup = "true"
+  '';
 
   # k3s CLI helpers (crictl, ctr) alongside the standalone kubectl in base.nix.
   environment.systemPackages = [ config.services.k3s.package ];

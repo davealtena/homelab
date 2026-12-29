@@ -10,3 +10,4 @@ resources:
   - ./cilium-netpols/ks.yaml
   - ./reloader/ks.yaml
   - ./nvidia-device-plugin/ks.yaml
+  - ./gvisor/ks.yaml
