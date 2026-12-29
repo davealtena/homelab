@@ -45,7 +45,8 @@ spec:
           # The accounts this connection serves (kritika lists and polls their repositories), not the bot.
           accounts:
             - dave
-          # audience: set from the bot's Generic JWT authorized integration once created
+          # Generic JWT authorized integration of bot user kritika (all repositories; the bot only has dave/homelab).
+          audience: u:36:2937c545-45d0-4831-97b9-0ea99eed465e
           privateKey:
             env: KRITIKA_FORGEJO_PRIVATE_KEY
           webhookSecret:
