@@ -1,0 +1,18 @@
+schema: spec-driven
+
+context: |
+  Single-node home Kubernetes cluster (node phobos, cluster society, NixOS + k3s),
+  GitOps with Flux; Git source of truth is Forgejo dave/homelab. Repo conventions
+  and gotchas: AGENTS.md. Architecture and decisions: docs/architecture.md and docs/adr/.
+  Changes that also touch deimos (the Hetzner VPS) or the Synology live in
+  ~/git/home/infra/docs/openspec and are linked from here.
+  Verify against manifests and the cluster, not docs alone. Prefer GitOps over
+  live kubectl changes; secrets only via ExternalSecrets/1Password.
+
+rules:
+  proposal:
+    - Name the apps/namespaces and paths under kubernetes/ or nixos/ the change touches.
+    - If it touches deimos or the Synology, say so and put the change in infra/docs.
+  tasks:
+    - Mark tasks that change the live cluster or the NixOS host with "(live)".
+    - Each task names how it is verified (mise run flux:diff, flux get, kubectl, curl).

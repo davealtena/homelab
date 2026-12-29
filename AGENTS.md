@@ -122,3 +122,8 @@ problem; only `critical`/`high` fail the check. Default to silence over nitpicki
   unavailable temporarily are not blocking issues.
 - A finding you immediately contradict in the same sentence (e.g. "X is missing — but the
   PR already adds it"). If the diff fixes the issue, do not raise it as a finding.
+
+## Specs and context
+
+- `openspec/specs/` holds what the cluster does today (gitops, secrets, storage-backup, network-access, observability); `openspec/changes/` holds proposed work. Config and workflow: `openspec/config.yaml`.
+- Changes that also touch deimos or the Synology live in `~/git/home/infra/docs/openspec`, not here.
