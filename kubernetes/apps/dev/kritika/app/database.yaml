@@ -1,0 +1,36 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/postgresql.cnpg.io/database_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: kritika
+spec:
+  cluster:
+    name: kritika-postgres
+  name: kritika
+  owner: kritika
+  permissions:
+    connect:
+      - name: kritika_app
+        type: grant
+  extensions:
+    - name: vector
+      ensure: present
+    - name: vchord
+      # Keep in step with the vchord image in cluster.yaml.
+      version: "1.5.0"
+      ensure: present
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/postgresql.cnpg.io/databaserole_v1.json
+apiVersion: postgresql.cnpg.io/v1
+kind: DatabaseRole
+metadata:
+  name: kritika-app
+spec:
+  cluster:
+    name: kritika-postgres
+  name: kritika_app
+  login: true
+  passwordSecret:
+    name: kritika-postgres-app
+  databaseRoleReclaimPolicy: retain

@@ -1,0 +1,168 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: kritika
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: kritika
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      strategy: rollback
+      retries: 3
+  values:
+    deploymentAnnotations:
+      secret.reloader.stakater.com/auto: "true"
+    config:
+      webUrl: https://kritika.${CLUSTER_DOMAIN}
+      auth:
+        admin:
+          password:
+            env: KRITIKA_ADMIN_PASSWORD
+        oidc:
+          name: Kanidm
+          issuer: https://idm.${CLUSTER_DOMAIN}/oauth2/openid/kritika
+          clientId:
+            env: KRITIKA_OIDC_CLIENT_ID
+          clientSecret:
+            env: KRITIKA_OIDC_CLIENT_SECRET
+          scopes:
+            - openid
+            - profile
+            - email
+          rolesClaim: kritika_role
+          roleMappingExpr: "'admin' in roles ? 'admin' : ''"
+      forgejo:
+        home:
+          host: git.${CLUSTER_DOMAIN}
+          # The accounts this connection serves (kritika lists and polls their repositories), not the bot.
+          accounts:
+            - dave
+          # audience: set from the bot's Generic JWT authorized integration once created
+          privateKey:
+            env: KRITIKA_FORGEJO_PRIVATE_KEY
+          webhookSecret:
+            env: KRITIKA_FORGEJO_WEBHOOK_SECRET
+          bots:
+            - renovate
+      providers:
+        litellm:
+          type: openai
+          baseUrl: http://litellm.ai.svc.cluster.local:4000/v1
+          apiKey:
+            env: KRITIKA_LITELLM_API_KEY
+        ollama:
+          type: openai
+          baseUrl: http://ollama.ai.svc.cluster.local:11434/v1
+          apiKey:
+            env: KRITIKA_OLLAMA_API_KEY
+      embedding:
+        model: ollama/bge-m3
+        dims: 1024
+      review:
+        model: litellm/gpt-6-luna
+      trigger:
+        exclude:
+          - name: forks
+            expr: pr.fork
+      egress:
+        allow:
+          - "*"
+          # git.${CLUSTER_DOMAIN} resolves to the internal Envoy LB.
+          - 192.168.1.130
+        deny:
+          - 10.42.0.0/16
+    env:
+      KRITIKA_LITELLM_API_KEY:
+        valueFrom:
+          secretKeyRef:
+            name: kritika-litellm
+            key: key
+      KRITIKA_OIDC_CLIENT_ID:
+        valueFrom:
+          secretKeyRef:
+            name: kritika-kanidm-oauth2-credentials
+            key: CLIENT_ID
+      KRITIKA_OIDC_CLIENT_SECRET:
+        valueFrom:
+          secretKeyRef:
+            name: kritika-kanidm-oauth2-credentials
+            key: CLIENT_SECRET
+    envFrom:
+      - secretRef:
+          name: kritika-secret
+    database:
+      app:
+        existingSecret: kritika-postgres-app
+      owner:
+        existingSecret: kritika-postgres-credentials
+    runner:
+      podTemplate:
+        spec:
+          runtimeClassName: gvisor
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              memory: 1Gi
+    httpRoute:
+      enabled: true
+      hostnames:
+        - kritika.${CLUSTER_DOMAIN}
+      parentRefs:
+        - name: envoy-internal
+          namespace: network
+          sectionName: https
+    monitoring:
+      serviceMonitor:
+        enabled: true
+      prometheusRule:
+        enabled: true
+      dashboards:
+        enabled: true
+        grafanaOperator:
+          enabled: true
+          matchLabels:
+            grafana.internal/instance: grafana
+    networkPolicy:
+      type: cilium
+      postgres:
+        podSelector:
+          cnpg.io/cluster: kritika-postgres
+      extraEgress:
+        - to:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: ai
+              podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: litellm
+                  app.kubernetes.io/instance: litellm
+          ports:
+            - port: 4000
+              protocol: TCP
+        - to:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: ai
+              podSelector:
+                matchLabels:
+                  app.kubernetes.io/name: ollama
+                  app.kubernetes.io/instance: ollama
+          ports:
+            - port: 11434
+              protocol: TCP
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        memory: 512Mi

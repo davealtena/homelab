@@ -32,7 +32,8 @@ jobs:
           FLATE_CONCURRENCY: "8"
         run: |
           output=$(flate diff all --path ./kubernetes --base origin/main 2>&1 || true)
-          output=$(echo "${output}" | head -c 60000)
+          # Substring, not `| head -c`: under pipefail a large diff kills echo with SIGPIPE (exit 141).
+          output=${output:0:60000}
           echo "diff<<EOF" >> "$GITHUB_OUTPUT"
           echo "${output}" >> "$GITHUB_OUTPUT"
           echo "EOF" >> "$GITHUB_OUTPUT"

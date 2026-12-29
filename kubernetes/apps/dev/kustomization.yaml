@@ -6,5 +6,6 @@ namespace: dev
 resources:
   - ./namespace.yaml
   - ./forgejo/ks.yaml
+  - ./kritika/ks.yaml
 components:
   - ../../components/kopiur/secret
