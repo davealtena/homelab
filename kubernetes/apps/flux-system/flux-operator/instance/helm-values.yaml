@@ -16,7 +16,7 @@ instance:
   # Forgejo yet.
   sync:
     kind: GitRepository
-    url: http://forgejo-http.selfhosted.svc.cluster.local:3000/dave/homelab.git
+    url: https://github.com/davealtena/homelab.git
     ref: refs/heads/main
     path: kubernetes/flux
   kustomize:
