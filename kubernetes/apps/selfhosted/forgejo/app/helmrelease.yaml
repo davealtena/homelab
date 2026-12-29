@@ -18,6 +18,13 @@ spec:
       strategy: rollback
       retries: 3
   values:
+    # Kritika's Generic JWT integrations need Forgejo >= 16; the chart still defaults to the 15 LTS.
+    image:
+      rootless: true
+      registry: code.forgejo.org
+      repository: forgejo/forgejo
+      tag: 17.0.5-rootless
+
     # PVC provisioned separately (pvc.yaml); claim name = app name
     persistence:
       enabled: true
@@ -86,6 +93,9 @@ spec:
           ENABLED: true
         "repository.pull-request":
           DEFAULT_MERGE_STYLE: squash
+        # kritika.${CLUSTER_DOMAIN} resolves to the internal Envoy LB (private address).
+        authorized_integration:
+          ALLOW_LOCALNETWORKS: true
         webhook:
           # renovate-operator's webhook receiver is a cluster-internal Service
           ALLOWED_HOST_LIST: external,private
