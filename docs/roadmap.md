@@ -49,15 +49,10 @@ unless noted. Tick them off as they merge.
 7. **dragonfly-operator** for Redis-shaped caches (Paperless currently runs a
    bare redis pod).
 
-## Blocked on the Hetzner account
+## External access
 
-8. Account, project, 2FA, API token, two S3 key pairs → 1Password
-   (`infrastructure/hetzner/README.md`). `mise run tofu:apply`.
-9. deimos up (own repo); WireGuard up; DNS → VPS IP; first external route
+8. deimos up (own repo); WireGuard up; DNS → VPS IP; first external route
    end-to-end → ADR-0003 status *accepted*.
-10. kopiur `RepositoryReplication` → Hetzner Object Storage (the off-site
-    copy). Then move tofu state into the `tofu-state` bucket.
-
 ## Later / only if a reason appears
 
 - **Additional nodes** (3-node control plane, replicated storage via miroir,

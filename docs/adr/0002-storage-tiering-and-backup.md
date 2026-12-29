@@ -121,3 +121,10 @@ snapshot (verified with a drill on 2026-10-25). The interim tar/pg_dump CronJobs
 Deviation from decision 2: **no off-site replication to Hetzner for now** (owner's call,
 cost). The second copy is the Synology's own Hyper Backup of `/volume1/kopiur` (owner's
 action, outside Git). `RepositoryReplication` remains the path if that changes.
+
+## Amendment 2026-12-29
+
+Hetzner Object Storage is dropped for good: the account and S3 keys were never created, and
+the second copy stays the Synology Hyper Backup of `/volume1/kopiur`. The unapplied OpenTofu
+code (`infrastructure/hetzner`) is removed. `RepositoryReplication` to any S3 target remains
+the path if an off-site copy is wanted later.
