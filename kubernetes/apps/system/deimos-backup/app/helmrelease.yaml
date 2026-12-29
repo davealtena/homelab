@@ -30,6 +30,8 @@ spec:
             runAsUser: 2000
             runAsGroup: 2000
             runAsNonRoot: true
+            fsGroup: 2000
+            fsGroupChangePolicy: OnRootMismatch
 
         containers:
           app:
@@ -70,7 +72,7 @@ spec:
       key:
         type: secret
         name: deimos-backup-secret
-        defaultMode: 0400
+        defaultMode: 0440
         globalMounts:
           - path: /secrets
             readOnly: true
