@@ -1,0 +1,65 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: pr-digest
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: pr-digest
+  values:
+    controllers:
+      pr-digest:
+        type: cronjob
+
+        annotations:
+          reloader.stakater.com/auto: "true"
+
+        cronjob:
+          schedule: "0 8 * * *"
+          timeZone: Europe/Amsterdam
+          backoffLimit: 1
+          concurrencyPolicy: Forbid
+          failedJobsHistory: 3
+          successfulJobsHistory: 1
+
+        pod:
+          securityContext:
+            runAsUser: 2000
+            runAsGroup: 2000
+            runAsNonRoot: true
+
+        containers:
+          app:
+            image:
+              repository: docker.io/library/python
+              tag: 3.14.11-alpine3.25@sha256:9d944bbbe74e157fd2489f44c5217fdf29c5edde90a11f1a99626570ae0ce193
+            command:
+              - python3
+              - /app/digest.py
+            env:
+              FORGEJO_URL: http://forgejo-http.dev.svc.cluster.local:3000
+            envFrom:
+              - secretRef:
+                  name: pr-digest-secret
+            resources:
+              requests:
+                cpu: 10m
+                memory: 32M
+              limits:
+                memory: 128M
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+    persistence:
+      script:
+        type: configMap
+        name: pr-digest-script
+        globalMounts:
+          - path: /app
+            readOnly: true

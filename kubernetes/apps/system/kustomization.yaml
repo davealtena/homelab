@@ -6,6 +6,7 @@ namespace: system
 resources:
   - ./namespace.yaml
   - ./deimos-backup/ks.yaml
+  - ./pr-digest/ks.yaml
   - ./kopiur/ks.yaml
   - ./renovate-operator/ks.yaml
 components:
