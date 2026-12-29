@@ -36,7 +36,7 @@ jobs:
         uses: https://github.com/misospace/pr-reviewer-action@c9f4c6b32eed0f27508265eb4533bf3484bec2b0 # v4.0.1
         with:
           platform: forgejo
-          forgejo-api-url: http://forgejo-http.selfhosted.svc.cluster.local:3000/
+          forgejo-api-url: http://forgejo-http.dev.svc.cluster.local:3000/
           forgejo-auth-method: token
           ai-base-url: http://litellm.ai.svc.cluster.local:4000/v1
           ai-api-format: openai

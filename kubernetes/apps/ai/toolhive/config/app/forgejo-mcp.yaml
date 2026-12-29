@@ -12,7 +12,7 @@ spec:
   proxyPort: 8080
   env:
     - name: GITEA_HOST
-      value: http://forgejo-http.selfhosted.svc.cluster.local:3000
+      value: http://forgejo-http.dev.svc.cluster.local:3000
   secrets:
     - name: toolhive-forgejo
       key: GITEA_ACCESS_TOKEN

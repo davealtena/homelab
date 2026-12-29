@@ -18,7 +18,7 @@ The repo is `dave/homelab` on the in-cluster Forgejo. Your git credentials and i
 
 ```bash
 cd /opt/data/profiles/gitops-engineer/workspace
-[ -d homelab ] || git clone --depth 50 http://forgejo-http.selfhosted.svc.cluster.local:3000/dave/homelab.git
+[ -d homelab ] || git clone --depth 50 http://forgejo-http.dev.svc.cluster.local:3000/dave/homelab.git
 cd homelab && git fetch origin && git checkout main && git reset --hard origin/main
 ```
 

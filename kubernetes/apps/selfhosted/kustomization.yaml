@@ -8,8 +8,6 @@ resources:
   - ./actual-finance/ks.yaml
   - ./paperless/ks.yaml
   - ./bookboss/ks.yaml
-  - ./forgejo/ks.yaml
-  - ./forgejo-runner/ks.yaml
   - ./mealie/ks.yaml
   - ./searxng/ks.yaml
 components:

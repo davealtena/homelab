@@ -13,7 +13,7 @@ GitHub copy.
 ## Decision
 
 - Forgejo `dave/homelab` is the only write target. Flux reads it in-cluster
-  (`http://forgejo-http.selfhosted.svc.cluster.local:3000/dave/homelab.git`,
+  (`http://forgejo-http.dev.svc.cluster.local:3000/dave/homelab.git`,
   public repo, no credentials).
 - A Forgejo push-mirror (`sync_on_commit`, branch `main`) keeps
   `github.com/davealtena/homelab` identical. Nothing writes to GitHub directly.

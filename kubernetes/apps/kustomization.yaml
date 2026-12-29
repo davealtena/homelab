@@ -13,6 +13,8 @@ resources:
   - ./observability
   - ./network
   - ./selfhosted
+  - ./dev
+  - ./forgejo-runner
   - ./media
   - ./downloads
   - ./home-automation

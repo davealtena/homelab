@@ -76,8 +76,8 @@ nixos/                        # NixOS flake for the phobos host
 docs/                         # this documentation
 ```
 
-Application namespaces: `ai`, `cert-manager`, `databases`, `downloads`,
-`home-automation`, `kube-system`, `media`, `network`, `observability`,
+Application namespaces: `ai`, `cert-manager`, `databases`, `dev`, `downloads`,
+`forgejo-runner`, `home-automation`, `kube-system`, `media`, `network`, `observability`,
 `openebs-system`, `security`, `selfhosted`.
 
 ## Core Components

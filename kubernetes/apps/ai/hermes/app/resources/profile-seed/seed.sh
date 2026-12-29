@@ -63,7 +63,7 @@ cat > "$data/.gitconfig" <<'EOT'
 [init]
 	defaultBranch = main
 EOT
-printf 'http://agent:%s@forgejo-http.selfhosted.svc.cluster.local:3000\nhttps://agent:%s@git.altena.io\n' "$FORGEJO_TOKEN" "$FORGEJO_TOKEN" > "$data/.git-credentials"
+printf 'http://agent:%s@forgejo-http.dev.svc.cluster.local:3000\nhttps://agent:%s@git.altena.io\n' "$FORGEJO_TOKEN" "$FORGEJO_TOKEN" > "$data/.git-credentials"
 chmod 600 "$data/.git-credentials"
 
 update_env "$data/.env" '/^LITELLM_/d; /^SEARXNG_URL=/d; /^FORGEJO_TOKEN=/d' <<EOT
@@ -76,7 +76,7 @@ EOT
 # from main on every boot (config/SOUL/skills from Git, memories and sessions kept).
 repo=/tmp/homelab
 rm -rf "$repo"
-git clone --quiet --depth 1 http://forgejo-http.selfhosted.svc.cluster.local:3000/dave/homelab.git "$repo"
+git clone --quiet --depth 1 http://forgejo-http.dev.svc.cluster.local:3000/dave/homelab.git "$repo"
 dists=$repo/kubernetes/apps/ai/hermes/app/resources/profiles
 export HOME=$data PATH=/opt/hermes/.venv/bin:/opt/hermes/bin:$PATH
 for dist in "$dists"/*/; do

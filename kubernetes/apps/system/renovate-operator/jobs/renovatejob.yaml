@@ -16,7 +16,7 @@ spec:
       value: >-
         [
           {
-            "matchHost": "http://forgejo-http.selfhosted.svc.cluster.local:3000",
+            "matchHost": "http://forgejo-http.dev.svc.cluster.local:3000",
             "allowInternal": true
           }
         ]
@@ -24,7 +24,7 @@ spec:
   parallelism: 1
   provider:
     name: forgejo
-    endpoint: http://forgejo-http.selfhosted.svc.cluster.local:3000/api/v1
+    endpoint: http://forgejo-http.dev.svc.cluster.local:3000/api/v1
     publicEndpoint: https://git.${CLUSTER_DOMAIN}
   resources:
     requests:

@@ -5,7 +5,7 @@ kind: Kustomization
 metadata:
   name: &app forgejo
 spec:
-  targetNamespace: selfhosted
+  targetNamespace: dev
   commonMetadata:
     labels:
       app.kubernetes.io/name: *app
@@ -20,7 +20,17 @@ spec:
       namespace: security
   components:
     - ../../../../components/kopiur/backup
-  path: ./kubernetes/apps/selfhosted/forgejo/app
+  path: ./kubernetes/apps/dev/forgejo/app
+  patches:
+    # Keep the kopia identity from before the move to dev, so deploy-or-restore finds the history.
+    - target:
+        kind: SnapshotPolicy
+      patch: |
+        - op: add
+          path: /spec/identity
+          value:
+            username: forgejo
+            hostname: selfhosted
   prune: true
   postBuild:
     substitute:
