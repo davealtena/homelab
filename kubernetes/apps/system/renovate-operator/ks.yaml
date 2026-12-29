@@ -41,7 +41,7 @@ spec:
     - name: external-secrets-stores
       namespace: security
     - name: forgejo
-      namespace: selfhosted
+      namespace: dev
   path: ./kubernetes/apps/system/renovate-operator/jobs
   prune: true
   sourceRef:
