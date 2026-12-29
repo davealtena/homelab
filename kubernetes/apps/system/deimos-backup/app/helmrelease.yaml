@@ -50,6 +50,7 @@ spec:
               RCLONE_SFTP_USER: backup-pull
               RCLONE_SFTP_KEY_FILE: /secrets/id_ed25519
               RCLONE_SFTP_KNOWN_HOSTS_FILE: /config/known_hosts
+              RCLONE_SFTP_HOST_KEY_ALGORITHMS: ssh-ed25519
             resources:
               requests:
                 cpu: 10m
