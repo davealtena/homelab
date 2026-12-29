@@ -5,6 +5,7 @@ kind: Kustomization
 namespace: system
 resources:
   - ./namespace.yaml
+  - ./deimos-backup/ks.yaml
   - ./kopiur/ks.yaml
   - ./renovate-operator/ks.yaml
 components:

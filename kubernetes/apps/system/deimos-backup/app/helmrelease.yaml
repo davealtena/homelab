@@ -1,0 +1,86 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: deimos-backup
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: deimos-backup
+  values:
+    controllers:
+      deimos-backup:
+        type: cronjob
+
+        annotations:
+          reloader.stakater.com/auto: "true"
+
+        cronjob:
+          schedule: "30 5 * * *"
+          timeZone: Europe/Amsterdam
+          backoffLimit: 1
+          concurrencyPolicy: Forbid
+          failedJobsHistory: 3
+          successfulJobsHistory: 1
+
+        pod:
+          securityContext:
+            runAsUser: 2000
+            runAsGroup: 2000
+            runAsNonRoot: true
+
+        containers:
+          app:
+            image:
+              repository: docker.io/rclone/rclone
+              tag: 1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
+            command:
+              - /bin/sh
+              - -ec
+              - |
+                rclone lsf :sftp:/config >/dev/null
+                rclone sync :sftp:/ /backup --max-delete 500 --transfers 4 --retries 3 --stats-one-line -v
+            env:
+              RCLONE_CONFIG: /dev/null
+              RCLONE_SFTP_HOST: 91.98.173.247
+              RCLONE_SFTP_USER: backup-pull
+              RCLONE_SFTP_KEY_FILE: /secrets/id_ed25519
+              RCLONE_SFTP_KNOWN_HOSTS_FILE: /config/known_hosts
+            resources:
+              requests:
+                cpu: 10m
+                memory: 64M
+              limits:
+                memory: 512M
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop:
+                  - ALL
+    persistence:
+      backup:
+        type: nfs
+        server: 192.168.1.200
+        path: /volume1/deimos-backup
+        globalMounts:
+          - path: /backup
+      key:
+        type: secret
+        name: deimos-backup-secret
+        defaultMode: 0400
+        globalMounts:
+          - path: /secrets
+            readOnly: true
+      known-hosts:
+        type: configMap
+        name: deimos-backup-known-hosts
+        globalMounts:
+          - path: /config
+            readOnly: true
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
