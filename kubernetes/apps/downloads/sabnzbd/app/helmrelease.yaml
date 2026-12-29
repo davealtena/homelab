@@ -73,7 +73,8 @@ spec:
                 cpu: 50m
                 memory: 256Mi
               limits:
-                memory: 4Gi
+                # NFS file cache counts toward the container's memory limit.
+                memory: 8Gi
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
