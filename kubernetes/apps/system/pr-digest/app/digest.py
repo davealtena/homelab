@@ -25,7 +25,7 @@ data = urllib.parse.urlencode({
     "user": os.environ["PUSHOVER_USER_KEY"],
     "title": f"{len(prs)} open PR(s)",
     "message": "\n".join(lines),
-    "url": f"{forgejo}/pulls",
+    "url": "https://git.altena.io/pulls",
 }).encode()
 urllib.request.urlopen("https://api.pushover.net/1/messages.json", data, timeout=30)
 print(f"sent digest for {len(prs)} PRs")
