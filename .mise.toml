@@ -145,7 +145,7 @@ kubectl get externalsecret -A --no-headers -o custom-columns='NS:.metadata.names
 '''
 
 # ---------------------------------------------------------------------------
-# tofu: every root module under infrastructure/ (none right now).
+# tofu: every root module under infrastructure/.
 # ---------------------------------------------------------------------------
 
 [tasks."tofu:fmt"]
@@ -157,3 +157,13 @@ for d in {{config_root}}/infrastructure/*/; do
   (cd "$d" && tofu fmt -recursive -check -diff && tofu init -backend=false -input=false >/dev/null && tofu validate)
 done
 '''
+
+[tasks."tofu:unifi-plan"]
+description = 'tofu plan for infrastructure/unifi (AP radio config; reaches the controller on the LAN)'
+dir = '{{config_root}}/infrastructure/unifi'
+run = 'op run --env-file=.env.op -- tofu init -input=false >/dev/null && op run --env-file=.env.op -- tofu plan "$@"'
+
+[tasks."tofu:unifi-apply"]
+description = 'tofu apply for infrastructure/unifi (interactive approval)'
+dir = '{{config_root}}/infrastructure/unifi'
+run = 'op run --env-file=.env.op -- tofu apply "$@"'
