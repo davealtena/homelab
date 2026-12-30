@@ -17,7 +17,7 @@ Messages go to Fleur on Telegram, in Dutch, short, one question. Quiet hours: no
 
 Read `changes.md`, `ideas.md`, and Matomo for the past week. Send at most five lines: one thing that went well (a number or a new page), one question about what is coming up ("Heb je nieuwe foto's, prijzen of een actie die op de site moet?"), and at most one suggestion from `marketing-seo`. If nothing is new and nothing is open, send nothing.
 
-## Monthly site review (first Tuesday, 10:00)
+## Monthly site review (1st of the month, 10:00)
 
 1. Images without alt text; propose texts on staging.
 2. Old or seasonal text (dates, prices, "binnenkort"), listed for Fleur to confirm.
