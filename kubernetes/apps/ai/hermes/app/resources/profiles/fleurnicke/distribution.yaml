@@ -1,0 +1,9 @@
+name: fleurnicke
+version: 1.0.0
+description: "Website and marketing assistant for Fleur Nické's portrait photography site: edits fleurnicke.nl through the WordPress REST API (staging first, live after approval) and thinks along on analytics, SEO and marketing."
+hermes_requires: ">=0.21.0"
+author: dave
+env_requires:
+  - name: LITELLM_API_KEY
+    description: "LiteLLM virtual key (seeded by the init container)"
+    required: true

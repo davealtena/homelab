@@ -130,5 +130,29 @@ EOT
   echo "telegram configured for fitness-coach"
 fi
 
+fleur=$data/profiles/fleurnicke
+if [[ -d $fleur ]]; then
+  update_env "$fleur/.env" '/^WP_/d; /^MATOMO_/d; /^PUSHOVER_/d' <<EOT
+WP_USER=fleurnicke-agent
+WP_APP_PASSWORD=${FLEUR_WP_APP_PASSWORD:-}
+WP_LIVE_URL=https://fleurnicke.nl
+WP_STAGING_URL=https://staging.fleurnicke.nl
+MATOMO_URL=https://analytics.fleurnicke.nl
+MATOMO_SITE_ID=1
+MATOMO_TOKEN=${FLEUR_MATOMO_TOKEN:-}
+PUSHOVER_TOKEN=${FLEUR_PUSHOVER_TOKEN:-}
+PUSHOVER_USER_KEY=${FLEUR_PUSHOVER_USER_KEY:-}
+EOT
+  update_env "$fleur/.env" '/^TELEGRAM_BOT_TOKEN=/d; /^TELEGRAM_ALLOWED_USERS=/d; /^TELEGRAM_HOME_CHANNEL=/d' </dev/null
+  if [[ -n ${FLEUR_TELEGRAM_BOT_TOKEN:-} && $FLEUR_TELEGRAM_BOT_TOKEN != PLAATS-HIER && -n ${FLEUR_TELEGRAM_USER_ID:-} && $FLEUR_TELEGRAM_USER_ID != PLAATS-HIER ]]; then
+    update_env "$fleur/.env" '/^TELEGRAM_BOT_TOKEN=/d; /^TELEGRAM_ALLOWED_USERS=/d; /^TELEGRAM_HOME_CHANNEL=/d' <<EOT
+TELEGRAM_BOT_TOKEN=$FLEUR_TELEGRAM_BOT_TOKEN
+TELEGRAM_ALLOWED_USERS=$FLEUR_TELEGRAM_USER_ID
+TELEGRAM_HOME_CHANNEL=$FLEUR_TELEGRAM_USER_ID
+EOT
+    echo "telegram configured for fleurnicke"
+  fi
+fi
+
 mkdir -p "$data/.local/bin"
 ln -sfn /opt/mise/mise "$data/.local/bin/mise"
