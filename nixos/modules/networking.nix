@@ -22,5 +22,10 @@
     ];
     trustedInterfaces = [ "cilium_host" "cilium_net" "cilium_vxlan" "lxc+" "cni0" ];
     checkReversePath = "loose";
+    # Replies to Cilium's transparent L7/DNS proxy carry the to-proxy mark 0x200; with --validmark the
+    # rpfilter looks them up in Cilium's table 2004 (local) and drops them, breaking DNS-filtered pods.
+    extraCommands = ''
+      ip46tables -t mangle -I nixos-fw-rpfilter -m mark --mark 0x200/0xf00 -m comment --comment "cilium L7 proxy" -j RETURN
+    '';
   };
 }
