@@ -47,6 +47,8 @@ spec:
             - dave
           # Generic JWT authorized integration of bot user kritika (all repositories; the bot only has dave/homelab).
           audience: u:36:2937c545-45d0-4831-97b9-0ea99eed465e
+          # Second integration, read:repository on dave/homelab only: runner pods never hold a writable token.
+          runnerAudience: u:36:b49e85be-dd46-4401-83ea-449ec39319dd
           privateKey:
             env: KRITIKA_FORGEJO_PRIVATE_KEY
           webhookSecret:

@@ -15,7 +15,7 @@ kubernetes/
 └── flux/                     # Flux entrypoint; flux/ks.yaml defines the
 │                             #   `phobos-apps` Kustomization (path ./apps,
 │                             #   substituteFrom cluster-settings)
-.forgejo/workflows/           # CI on Forgejo Actions (flux-diff, labeler, tofu-validate, pr-review)
+.forgejo/workflows/           # CI on Forgejo Actions (flux-diff, labeler, tofu-validate); PR reviews by Kritika (`dev/kritika`, `.kritika.yaml`)
 nixos/                        # NixOS flake for the phobos host (k3s, Cilium, networking)
 infrastructure/<name>/        # OpenTofu root modules (none right now; `tofu:fmt` validates each). The edge VPS lives in dave/deimos
 .mise.toml                    # mise: pinned tools (yq, flate) + ops tasks (bootstrap, flux, kubernetes, tofu)
@@ -76,9 +76,9 @@ Non-obvious "why is it like this" facts you can't infer from a single file:
 
 ## PR Review Standards
 
-Instructions for the AI PR reviewer. It sees the **PR diff, the PR description, and this
-file**. For dependency-bot PRs (Renovate) the description embeds upstream release
-notes/changelogs — use them to judge whether a bump is breaking. Routine bumps
+Instructions for the AI PR reviewer, Kritika (`apps/dev/kritika`): it reads `.kritika.yaml`,
+this file as context, the PR and the repository, and runs commands in a gVisor-sandboxed runner.
+For dependency-bot PRs (Renovate) the description embeds upstream release notes/changelogs — use them to judge whether a bump is breaking. Routine bumps
 auto-merge and are skipped; only **gated** bot PRs reach the reviewer (majors +
 cluster-critical charts, labeled `review/required`). Be quiet unless there's a real
 problem; only `critical`/`high` fail the check. Default to silence over nitpicking.

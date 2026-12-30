@@ -1,0 +1,17 @@
+---
+# yaml-language-server: $schema=https://kritika.home-operations.com/kritika.schema.json
+context:
+  - path: AGENTS.md
+    description: "Repository policy: layout, conventions, gotchas and the PR Review Standards (what to flag, what not to)."
+tools:
+  # renovate: datasource=github-releases depName=home-operations/flate
+  aqua:home-operations/flate: v0.8.3
+  # renovate: datasource=github-releases depName=google/go-containerregistry
+  aqua:google/go-containerregistry: v0.22.1
+trigger:
+  exclude:
+    # Routine Renovate bumps auto-merge; only gated ones (AGENTS.md, PR Review Standards) get a review.
+    - name: ungated-bot
+      expr: 'pr.bot && !pr.labels.exists(l, l.name == "review/required")'
+    - name: draft
+      expr: pr.draft
