@@ -7,7 +7,7 @@
 [tools]
 yq = "4.55.1"
 "github:home-operations/flate" = "0.8.3"
-opentofu = "1.13.13"
+opentofu = "1.13.14"
 
 [env]
 KUBERNETES_DIR = '{{config_root}}/kubernetes'
