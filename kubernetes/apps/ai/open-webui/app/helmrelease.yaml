@@ -25,7 +25,6 @@ spec:
               ENABLE_OPENAI_API: true
               OPENAI_API_BASE_URL: http://litellm.ai.svc.cluster.local:4000/v1
               WEBUI_URL: https://chat.${CLUSTER_DOMAIN}
-              MEMINI_BASE_URL: http://memini.ai.svc.cluster.local:8080
               ENABLE_SIGNUP: true
               # SSO via Kanidm (OIDC); client id/secret from the KanidmOAuth2Client secret.
               ENABLE_OAUTH_SIGNUP: true

@@ -21,7 +21,7 @@ spec:
               tag: 0.40.26
             env:
               OLLAMA_HOST: 0.0.0.0
-              # Keep models resident so memini's embeddings never cold-start.
+              # Keep models resident so embeddings never cold-start.
               OLLAMA_KEEP_ALIVE: "-1"
               # 32k keeps qwen3.6-35b (13 GB) + bge-m3 together on the 16 GB GPU;
               # at 64k the embeddings model spills to CPU.

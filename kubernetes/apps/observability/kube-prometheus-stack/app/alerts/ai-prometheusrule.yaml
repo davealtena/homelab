@@ -42,4 +42,4 @@ spec:
           labels:
             severity: critical
           annotations:
-            summary: "LiteLLM gateway has no available replicas; every AI client (open-webui, memini, CI review) is down"
+            summary: "LiteLLM gateway has no available replicas; every AI client (open-webui, CI review) is down"
